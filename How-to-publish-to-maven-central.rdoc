@@ -68,4 +68,4 @@ https://oss.sonatype.org/content/repositories/snapshots/io/github/rocketmix
 
 === Deploy RELEASE : 
 
-mvn clean compile package release:prepare release:perform deploy
+mvn --batch-mode clean compile package release:prepare release:perform deploy
