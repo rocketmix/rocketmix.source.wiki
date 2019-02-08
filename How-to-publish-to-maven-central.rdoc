@@ -55,6 +55,7 @@ gpg --gen-key
   </activeProfiles>
 </settings>
 
+
 === Deploy :
 
 mvn deploy
