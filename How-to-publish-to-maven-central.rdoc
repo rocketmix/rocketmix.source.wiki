@@ -24,7 +24,7 @@ gpg --keyserver hkp://pool.sks-keyservers.net --send-keys C6EED57AXXXXX to distr
     <server>
       <id>ossrh</id>
       <username>alexdp</username>
-      <password><![CDATA[mdpHyupd78j&]]></password>
+      <password><![CDATA[xxxxxxxxxx]]></password>
     </server>
   </servers>
   <profiles>
