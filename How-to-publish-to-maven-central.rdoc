@@ -1,0 +1,63 @@
+=== Generate a key :
+
+gpg --gen-key
+(Enter a username, an email and a passphrase
+
+=== Modify Maven settings.xml as shown : 
+
+
+<?xml version="1.0" encoding="UTF-8"?>
+<settings xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.0.0 http://maven.apache.org/xsd/settings-1.0.0.xsd" xmlns="http://maven.apache.org/SETTINGS/1.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <mirrors>
+    <mirror>
+      <mirrorOf>*</mirrorOf>
+      <name>merged-repo</name>
+      <url>http://krusty/maven/central</url>
+      <id>merged-repo</id>
+    </mirror>
+  </mirrors>
+  <servers>
+    <server>
+      <id>ossrh</id>
+      <username>alexdp</username>
+      <password><![CDATA[mdpHyupd78j&]]></password>
+    </server>
+  </servers>
+  <profiles>
+  <profile>
+      <id>ossrh</id>
+      <activation>
+        <activeByDefault>true</activeByDefault>
+      </activation>
+    </profile>
+    <profile>
+      <repositories>
+        <repository>
+          <snapshots>
+            <enabled>false</enabled>
+          </snapshots>
+          <id>releases</id>
+          <name>Essec Maven Repository - Releases</name>
+          <url>http://krusty/maven/releases</url>
+        </repository>
+        <repository>
+          <snapshots />
+          <id>snapshots</id>
+          <name>Essec Maven Repository - Snapshots</name>
+          <url>http://krusty/maven/snapshots</url>
+        </repository>
+      </repositories>	
+      <id>medialab</id>
+    </profile>
+  </profiles>
+  <activeProfiles>
+    <activeProfile>medialab</activeProfile>
+  </activeProfiles>
+</settings>
+
+=== Deploy :
+
+mvn deploy
+
+You will be asked for your passphrase
+
