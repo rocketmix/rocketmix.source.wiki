@@ -62,3 +62,6 @@ mvn deploy
 
 You will be asked for your passphrase
 
+=== Check deployment :
+
+https://oss.sonatype.org/content/repositories/snapshots/io/github/rocketmix
