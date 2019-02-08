@@ -56,38 +56,17 @@ gpg --gen-key
 </settings>
 
 
-=== Deploy SNAPSHOT :
+=== Deploy :
 
+SNAPSHOT : mvn clean compile package deploy
+RELEASE : mvn --batch-mode clean compile package release:prepare release:perform deploy
 
-
-mvn clean compile package deploy
-
-You will be asked for your passphrase
+You will be asked for your gpg passphrase and github account
 
 === Check deployment :
 
-https://oss.sonatype.org/content/repositories/snapshots/io/github/rocketmix
+https://oss.sonatype.org/content/repositories/snapshots/io/github/rocketmix  (for SNAPSHOT)
+https://search.maven.org (for RELEASE)
 
-=== Deploy RELEASE : 
 
 
-First of all, you need an to establish connection between github and your computer to allow a silent ssh connection (not prompt for credentials) during git tag. To do that, generate your public/private key with :
-
-ssh-keygen -t rsa -b 4096 -C "alexdp@github.com"
-
-Add it to your profile ssh config : 
-
-ssh-add ~/.ssh/id_rsa
-
-And upload your public key to github (In user settings) :
-
-cat ~/.ssh/id_rsa.pub
-
-Then check you can silent connect to github :
-
-ssh -T git@github.com
-Hi alexdp! You've successfully authenticated, but GitHub does not provide shell access.
-
-Maven release command is :
-
-mvn --batch-mode clean compile package release:prepare release:perform deploy
