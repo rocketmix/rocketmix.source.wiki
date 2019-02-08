@@ -3,6 +3,10 @@
 gpg --gen-key
 (Enter a username, an email and a passphrase
 
+gpg --list-secret-keys to grag your id key
+
+gpg --keyserver hkp://pool.sks-keyservers.net --send-keys C6EED57AXXXXX to distribute your public key so sonatype could check that uploaded release artifacts are original (mvn release)
+
 === Modify Maven settings.xml as shown : 
 
 
