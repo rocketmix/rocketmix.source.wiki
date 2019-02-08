@@ -56,12 +56,16 @@ gpg --gen-key
 </settings>
 
 
-=== Deploy :
+=== Deploy SNAPSHOT :
 
-mvn deploy
+mvn clean compile package deploy
 
 You will be asked for your passphrase
 
 === Check deployment :
 
 https://oss.sonatype.org/content/repositories/snapshots/io/github/rocketmix
+
+=== Deploy RELEASE : 
+
+mvn clean compile package release:prepare release:perform deploy
