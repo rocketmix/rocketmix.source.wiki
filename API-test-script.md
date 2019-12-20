@@ -1,3 +1,4 @@
+```bash
 #!/bin/bash
 x=1
 while [ $x -le 50000 ]
@@ -6,3 +7,4 @@ do
   echo "API called $x times"
   x=$(( $x + 1 ))
 done
+```
